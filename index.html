@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zone Group Facility Management — Mirëmbajtje, pastrim dhe menaxhim objektesh</title>
+<meta name="description" content="Zone Group Facility Management — mirëmbajtje teknike, mirëmbajtje preventive, pastrim profesional, servisim dhe menaxhim i objekteve në Kosovë. Një pikë kontakti për funksionimin e përditshëm të objektit.">
+<meta name="theme-color" content="#10140E">
+<meta property="og:title" content="Zone Group Facility Management">
+<meta property="og:description" content="Mirëmbajtje teknike, pastrim profesional, servisim dhe menaxhim i integruar për ndërtesa dhe hapësira moderne.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://facility-management.zonegroup-ks.com/">
+<link rel="canonical" href="https://facility-management.zonegroup-ks.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+
+<a class="skiplink" href="#sherbimet">Kalo te shërbimet</a>
+
+<!-- ============================================================
+     Ambient field. Two very slow soft masses over a faint
+     floor-plan grid. Calm on purpose: this brand is continuity,
+     not turbulence.
+     ============================================================ -->
+<div class="ambient" aria-hidden="true">
+  <span class="ambient__plan"></span>
+  <span class="ambient__mass ambient__mass--a"></span>
+  <span class="ambient__mass ambient__mass--b"></span>
+  <span class="ambient__mass ambient__mass--c"></span>
+  <span class="ambient__grain"></span>
+</div>
+
+<!-- ============================================================
+     SIGNATURE — the inspection route.
+     A vertical line down the right edge with one node per zone of
+     the site. Nodes complete as you pass them, the way a route
+     sheet gets ticked off. Nodes are built by motion.js.
+     ============================================================ -->
+<div class="route" aria-hidden="true">
+  <div class="route__track">
+    <span class="route__line"></span>
+    <span class="route__drawn" id="routeDrawn"></span>
+    <div class="route__nodes" id="routeNodes"></div>
+  </div>
+  <span class="route__readout" id="routeReadout">01/09</span>
+  <span class="route__flag" id="routeFlag"></span>
+</div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar__inner">
+    <a class="wordmark" href="#ballina" aria-label="Zone Group Facility Management — ballina">
+      <span class="wordmark__mark" aria-hidden="true"></span>
+      <span class="wordmark__text">ZONE<span class="wordmark__thin">FACILITY MANAGEMENT</span></span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Menuja kryesore">
+      <a class="nav__link" href="#sherbimet">Shërbimet</a>
+      <a class="nav__link" href="#preventive">Preventive</a>
+      <a class="nav__link" href="#sistemet">Sistemet</a>
+      <a class="nav__link" href="#objektet">Objektet</a>
+      <a class="nav__link" href="#procesi">Si funksionon</a>
+      <a class="nav__link nav__link--cta" href="#oferta">Kërko ofertë</a>
+    </nav>
+
+    <button class="navtoggle" id="navToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Hap menunë">
+      <span class="navtoggle__bar"></span>
+      <span class="navtoggle__bar"></span>
+    </button>
+
+    <a class="callbtn" href="tel:CALL_PHONE_DIGITS">
+      <span class="callbtn__icon" aria-hidden="true">&#9742;</span>
+      <span class="callbtn__text">
+        <span class="callbtn__label">Telefono direkt</span>
+        <span class="callbtn__number" id="topbarPhone">—</span>
+      </span>
+    </a>
+  </div>
+</header>
+
+<!-- =================================================================
+     BALLINA
+     ================================================================= -->
+<section class="hero" id="ballina" data-zone="Ballina">
+  <div class="hero__inner">
+    <div class="hero__col">
+      <p class="hero__eyebrow reveal" data-delay="0">
+        <span class="dot" aria-hidden="true"></span>Facility Management · Kosovë
+      </p>
+      <h1 class="hero__title reveal" data-delay="1">
+        <span class="hero__line">Objekte që funksionojnë</span>
+        <span class="hero__line hero__line--accent">më mirë, çdo ditë.</span>
+      </h1>
+      <p class="hero__tagline reveal" data-delay="2">
+        Mirëmbajtje teknike, pastrim profesional, servisim dhe menaxhim i integruar
+        për ndërtesa dhe hapësira moderne. Kujdesemi për sistemet, hapësirat dhe
+        funksionimin e përditshëm të objektit — që ju të fokusoheni në atë që ka
+        më shumë rëndësi.
+      </p>
+
+      <div class="hero__actions reveal" data-delay="3">
+        <a class="btn btn--primary" href="#oferta">
+          <span>Kërko ofertë</span>
+          <span class="btn__sweep" aria-hidden="true"></span>
+        </a>
+        <a class="btn btn--ghost" href="#sherbimet">
+          <span>Shiko shërbimet</span>
+          <span class="btn__sweep" aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <dl class="hero__facts reveal" data-delay="4">
+        <div class="fact"><dt>Zona e shërbimit</dt><dd id="hero-city">—</dd></div>
+        <div class="fact"><dt>Fusha shërbimi</dt><dd id="hero-count">—</dd></div>
+        <div class="fact"><dt>Përditësuar</dt><dd id="hero-updated">—</dd></div>
+      </dl>
+    </div>
+
+    <!-- The maintenance cycle. Draws once, then a pulse runs the loop
+         forever and each stage lights as the pulse reaches it. -->
+    <div class="cycle reveal" data-delay="2" id="cycle">
+      <svg class="cycle__svg" viewBox="0 0 400 400" role="img" aria-label="Cikli i mirëmbajtjes: objekti, inspektim, mirëmbajtje, pastrim, servis, raportim">
+        <circle class="cycle__ring" cx="200" cy="200" r="132"/>
+        <circle class="cycle__draw" cx="200" cy="200" r="132"/>
+        <circle class="cycle__pulse" cx="200" cy="200" r="132"/>
+
+        <g class="cycle__stage" data-stage="0">
+          <circle class="cycle__node" cx="200" cy="68" r="9"/>
+          <text class="cycle__label" x="200" y="34" text-anchor="middle">Objekti</text>
+        </g>
+        <g class="cycle__stage" data-stage="1">
+          <circle class="cycle__node" cx="314" cy="134" r="9"/>
+          <text class="cycle__label" x="344" y="122" text-anchor="start">Inspektim</text>
+        </g>
+        <g class="cycle__stage" data-stage="2">
+          <circle class="cycle__node" cx="314" cy="266" r="9"/>
+          <text class="cycle__label" x="344" y="284" text-anchor="start">Mirëmbajtje</text>
+        </g>
+        <g class="cycle__stage" data-stage="3">
+          <circle class="cycle__node" cx="200" cy="332" r="9"/>
+          <text class="cycle__label" x="200" y="372" text-anchor="middle">Pastrim</text>
+        </g>
+        <g class="cycle__stage" data-stage="4">
+          <circle class="cycle__node" cx="86" cy="266" r="9"/>
+          <text class="cycle__label" x="56" y="284" text-anchor="end">Servis</text>
+        </g>
+        <g class="cycle__stage" data-stage="5">
+          <circle class="cycle__node" cx="86" cy="134" r="9"/>
+          <text class="cycle__label" x="56" y="122" text-anchor="end">Raportim</text>
+        </g>
+      </svg>
+
+      <div class="cycle__core">
+        <span class="cycle__core-label">Faza aktive</span>
+        <span class="cycle__core-value" id="cycleStage">Objekti</span>
+        <span class="cycle__core-note">Cikël i vazhdueshëm</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="seam" aria-hidden="true"><span class="seam__line"></span></div>
+</section>
+
+<!-- =================================================================
+     SHËRBIMET
+     ================================================================= -->
+<section class="band" id="sherbimet" data-zone="Shërbimet">
+  <div class="shell">
+    <header class="lede">
+      <p class="eyebrow reveal">Shërbimet tona</p>
+      <h2 class="h2 reveal" data-delay="1">Gjithçka që i duhet një objekti për të punuar pa ndërprerje.</h2>
+      <p class="lede__text reveal" data-delay="2">
+        Mund të merrni një shërbim të vetëm ose t'i lini të gjitha te ne. Në të dyja rastet,
+        puna ndjek një plan të shkruar dhe raportohet.
+      </p>
+    </header>
+  </div>
+
+  <div class="filterbar">
+    <div class="filterbar__inner">
+      <div class="filterbar__buttons" role="group" aria-label="Filtro shërbimet">
+        <button class="filter is-active" data-filter="all" type="button"><span>Të gjitha</span></button>
+        <button class="filter" data-filter="Mirëmbajtje" type="button"><span>Mirëmbajtje</span></button>
+        <button class="filter" data-filter="Pastrim" type="button"><span>Pastrim</span></button>
+        <button class="filter" data-filter="Menaxhim" type="button"><span>Menaxhim</span></button>
+      </div>
+      <span class="filterbar__count" id="filterCount"></span>
+    </div>
+  </div>
+
+  <div class="shell">
+    <div class="grid grid--services" id="servicesGrid">
+      <!-- Kartelat gjenerohen nga script.js -->
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     NJË OBJEKT. NJË EKIP. NJË STANDARD.
+     ================================================================= -->
+<section class="band band--surface" id="integrimi" data-zone="Integrimi">
+  <div class="shell">
+    <header class="lede lede--center">
+      <p class="eyebrow reveal">Modeli i integruar</p>
+      <h2 class="h2 reveal" data-delay="1">Një objekt. Një ekip.<br>Një standard.</h2>
+      <p class="lede__text reveal" data-delay="2">
+        Kur mirëmbajtja, pastrimi dhe serviset menaxhohen veç e veç, boshllëqet bien
+        mes tyre. Ne i mbledhim në një pikë të vetme koordinimi.
+      </p>
+    </header>
+
+    <div class="converge" id="converge">
+      <ul class="converge__inputs">
+        <li class="converge__in reveal" data-delay="0">Mirëmbajtje teknike</li>
+        <li class="converge__in reveal" data-delay="1">Pastrim</li>
+        <li class="converge__in reveal" data-delay="2">Servisim</li>
+        <li class="converge__in reveal" data-delay="3">Inspektime</li>
+        <li class="converge__in reveal" data-delay="4">Koordinim</li>
+      </ul>
+
+      <div class="converge__funnel reveal" data-delay="2" aria-hidden="true">
+        <svg viewBox="0 0 600 90" preserveAspectRatio="none">
+          <path class="converge__path" d="M40 4 C 210 4 230 84 300 84"/>
+          <path class="converge__path" d="M170 4 C 260 4 262 84 300 84"/>
+          <path class="converge__path" d="M300 4 L300 84"/>
+          <path class="converge__path" d="M430 4 C 340 4 338 84 300 84"/>
+          <path class="converge__path" d="M560 4 C 390 4 370 84 300 84"/>
+        </svg>
+      </div>
+
+      <div class="converge__hub reveal" data-delay="3">
+        <span class="converge__hub-mark" aria-hidden="true"></span>
+        <span class="converge__hub-name">ZONE FACILITY MANAGEMENT</span>
+      </div>
+
+      <div class="converge__stem reveal" data-delay="4" aria-hidden="true"><span></span></div>
+
+      <p class="converge__out reveal" data-delay="5">Funksionim i organizuar i objektit</p>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     MIRËMBAJTJE PREVENTIVE
+     ================================================================= -->
+<section class="band" id="preventive" data-zone="Preventive">
+  <div class="shell">
+    <div class="split">
+      <div class="split__col">
+        <p class="eyebrow reveal">Mirëmbajtje preventive</p>
+        <h2 class="h2 reveal" data-delay="1">Mos prisni defektin.<br>Planifikoni mirëmbajtjen.</h2>
+        <p class="lede__text reveal" data-delay="2">
+          Ndryshimi mes dy mënyrave të punës nuk është teknologjia — është kalendari.
+          Inspektimi i rregullt i jep objektit mundësinë të tregojë problemin herët,
+          kur ende është i vogël.
+        </p>
+        <p class="note reveal" data-delay="3">
+          Nuk premtojmë përqindje kursimi. Premtojmë punë sipas planit, evidentim të
+          gjendjes dhe rekomandime të qarta për atë që duhet ndjekur.
+        </p>
+        <a class="btn btn--primary reveal" data-delay="4" href="#oferta">
+          <span>Kërko plan mirëmbajtjeje</span>
+          <span class="btn__sweep" aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <div class="split__col">
+        <div class="compare">
+          <article class="compare__card compare__card--react reveal" data-delay="1">
+            <p class="compare__tag">Qasje reaktive</p>
+            <h3 class="compare__title">Punohet kur prishet</h3>
+            <ul class="compare__list">
+              <li>Ndërhyrjet vijnë të papritura</li>
+              <li>Kosto e paparashikueshme</li>
+              <li>Ndërprerje gjatë orarit të punës</li>
+              <li>Gjendja e objektit e paditur</li>
+              <li>Pajisjet konsumohen pa u vërejtur</li>
+            </ul>
+          </article>
+
+          <article class="compare__card compare__card--prev reveal" data-delay="2">
+            <p class="compare__tag">Qasje preventive</p>
+            <h3 class="compare__title">Punohet sipas planit</h3>
+            <ul class="compare__list compare__list--check">
+              <li>Inspektime sipas kalendarit</li>
+              <li>Ndërhyrje të planifikuara</li>
+              <li>Më pak ndërprerje të papritura</li>
+              <li>Gjendja e dokumentuar në çdo cikël</li>
+              <li>Jetëgjatësi më e mirë e pajisjeve</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="seam" aria-hidden="true"><span class="seam__line"></span></div>
+</section>
+
+<!-- =================================================================
+     SISTEMET
+     ================================================================= -->
+<section class="band band--surface" id="sistemet" data-zone="Sistemet">
+  <div class="shell">
+    <header class="lede">
+      <p class="eyebrow reveal">Sistemet që mbulojmë</p>
+      <h2 class="h2 reveal" data-delay="1">Komfort i qëndrueshëm kërkon mirëmbajtje të rregullt.</h2>
+      <p class="lede__text reveal" data-delay="2">
+        Fokusi ynë është mirëmbajtja dhe gatishmëria operative e sistemeve ekzistuese.
+        Instalimet e reja dhe punët që kërkojnë licencë të specializuar i koordinojmë
+        me servise të licencuara.
+      </p>
+    </header>
+
+    <ul class="systems" id="systemsList">
+      <!-- Gjenerohet nga script.js -->
+    </ul>
+  </div>
+</section>
+
+<!-- =================================================================
+     MENAXHIM I KËRKESAVE
+     ================================================================= -->
+<section class="band" id="kerkesat" data-zone="Kërkesat">
+  <div class="shell">
+    <header class="lede">
+      <p class="eyebrow reveal">Menaxhim i kërkesave dhe ndërhyrjeve</p>
+      <h2 class="h2 reveal" data-delay="1">Kur ka problem, reagimi duhet të jetë i organizuar.</h2>
+      <p class="lede__text reveal" data-delay="2">
+        Çdo kërkesë për shërbim kalon nëpër të njëjtën rrugë. Kjo do të thotë se
+        asgjë nuk humbet mes telefonatave dhe se ju e dini gjithmonë ku ndodhet një çështje.
+      </p>
+    </header>
+
+    <ol class="flow" id="flowList">
+      <!-- Gjenerohet nga script.js -->
+    </ol>
+  </div>
+
+  <div class="seam" aria-hidden="true"><span class="seam__line"></span></div>
+</section>
+
+<!-- =================================================================
+     PARA / PAS
+     ================================================================= -->
+<section class="band band--tight" id="paraPas">
+  <div class="shell">
+    <header class="lede lede--center">
+      <p class="eyebrow reveal">Para dhe pas ndërhyrjes</p>
+      <h2 class="h2 reveal" data-delay="1">Diferenca duket në hapësirë.</h2>
+    </header>
+
+    <figure class="ba reveal" data-delay="2" id="ba">
+      <div class="ba__frame">
+        <img class="ba__img ba__img--after" id="baAfter" alt="Hapësirë teknike e organizuar pas ndërhyrjes">
+        <img class="ba__img ba__img--before" id="baBefore" alt="Hapësirë teknike përpara ndërhyrjes">
+        <span class="ba__divider" aria-hidden="true"></span>
+        <span class="ba__tag ba__tag--l">Para</span>
+        <span class="ba__tag ba__tag--r">Pas</span>
+        <input class="ba__range" id="baRange" type="range" min="0" max="100" value="50"
+               aria-label="Rrëshqit për të krahasuar para dhe pas">
+        <span class="ba__handle" id="baHandle" aria-hidden="true"></span>
+      </div>
+      <figcaption class="ba__caption" id="baCaption"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- =================================================================
+     OBJEKTET
+     ================================================================= -->
+<section class="band band--surface" id="objektet" data-zone="Objektet">
+  <div class="shell">
+    <header class="lede">
+      <p class="eyebrow reveal">Për çdo lloj objekti</p>
+      <h2 class="h2 reveal" data-delay="1">Një klinikë nuk mirëmbahet si një depo.</h2>
+      <p class="lede__text reveal" data-delay="2">
+        Plani i shërbimit ndërtohet sipas objektit — sipas sistemeve që ka, orarit kur
+        punon dhe njerëzve që e përdorin.
+      </p>
+    </header>
+
+    <ul class="chips chips--types" id="typesList">
+      <!-- Gjenerohet nga script.js -->
+    </ul>
+  </div>
+</section>
+
+<!-- =================================================================
+     PSE ZONE
+     ================================================================= -->
+<section class="band" id="pse">
+  <div class="shell">
+    <header class="lede">
+      <p class="eyebrow reveal">Pse Zone Facility Management</p>
+      <h2 class="h2 reveal" data-delay="1">Kujdes. Organizim. Vazhdimësi.</h2>
+    </header>
+
+    <div class="grid grid--reasons" id="reasonsGrid">
+      <!-- Gjenerohet nga script.js -->
+    </div>
+  </div>
+
+  <div class="seam" aria-hidden="true"><span class="seam__line"></span></div>
+</section>
+
+<!-- =================================================================
+     SI FUNKSIONON
+     ================================================================= -->
+<section class="band band--surface" id="procesi" data-zone="Procesi">
+  <div class="shell">
+    <header class="lede">
+      <p class="eyebrow reveal">Si funksionon</p>
+      <h2 class="h2 reveal" data-delay="1">Nga telefonata e parë te plani që punon vetë.</h2>
+    </header>
+
+    <ol class="steps" id="stepsList">
+      <!-- Gjenerohet nga script.js -->
+    </ol>
+  </div>
+</section>
+
+<!-- =================================================================
+     KËRKO OFERTË
+     ================================================================= -->
+<section class="band" id="oferta" data-zone="Oferta">
+  <div class="shell">
+    <div class="quote">
+      <div class="quote__intro">
+        <p class="eyebrow reveal">Kërko ofertë</p>
+        <h2 class="h2 reveal" data-delay="1">Na tregoni për objektin. Ne kthehemi me një plan.</h2>
+        <p class="lede__text reveal" data-delay="2">
+          Plotësoni sa të doni — edhe vetëm emri, numri dhe lloji i objektit
+          na mjaftojnë për të filluar. Pastaj vjen një inspektim para se të japim çmim.
+        </p>
+
+        <ul class="quote__points reveal" data-delay="3">
+          <li>Inspektim i objektit para ofertës</li>
+          <li>Plan me përfshirje dhe frekuencë të shkruar</li>
+          <li>Një pikë kontakti pas fillimit të shërbimit</li>
+        </ul>
+
+        <a class="quote__call" href="tel:CALL_PHONE_DIGITS">
+          <span class="quote__call-label">Ose telefononi direkt</span>
+          <span class="quote__call-number" id="quotePhone">—</span>
+        </a>
+      </div>
+
+      <form class="form reveal" data-delay="2" id="quoteForm" novalidate>
+        <fieldset class="form__set">
+          <legend class="form__legend">Çfarë ju nevojitet?</legend>
+          <div class="chips chips--pick" id="quotePicks">
+            <!-- Gjenerohet nga script.js -->
+          </div>
+          <p class="form__error" id="errPicks" hidden>Zgjidhni së paku një shërbim.</p>
+        </fieldset>
+
+        <div class="form__row">
+          <label class="field">
+            <span class="field__label">Emri dhe mbiemri</span>
+            <input class="field__input" id="fName" name="name" type="text" autocomplete="name" placeholder="p.sh. EMRI MBIEMRI">
+            <span class="field__error" id="errName" hidden>Shkruani emrin tuaj.</span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Numri i telefonit</span>
+            <input class="field__input" id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="p.sh. 049 000 000" inputmode="tel">
+            <span class="field__error" id="errPhone" hidden>Shkruani një numër telefoni ku mund t'ju gjejmë.</span>
+          </label>
+        </div>
+
+        <div class="form__row">
+          <label class="field">
+            <span class="field__label">Lloji i objektit</span>
+            <span class="field__select">
+              <select class="field__input" id="fType" name="type">
+                <option value="">Zgjidhni llojin</option>
+              </select>
+            </span>
+          </label>
+
+          <label class="field">
+            <span class="field__label">Qyteti <span class="field__opt">(opsionale)</span></span>
+            <input class="field__input" id="fCity" name="city" type="text" placeholder="p.sh. Prishtinë">
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Sipërfaqja ose numri i njësive <span class="field__opt">(opsionale)</span></span>
+          <input class="field__input" id="fSize" name="size" type="text" placeholder="p.sh. 1.200 m² ose 24 banesa">
+        </label>
+
+        <label class="field">
+          <span class="field__label">Diçka që duhet ta dimë <span class="field__opt">(opsionale)</span></span>
+          <textarea class="field__input field__input--area" id="fNote" name="note" rows="4" placeholder="p.sh. ndërtesë me 5 kate, ashensor, garazh nëntokësor, pa mirëmbajtje aktuale."></textarea>
+        </label>
+
+        <div class="form__actions">
+          <button class="btn btn--primary btn--wide" id="sendWhats" type="submit">
+            <span>Dërgo në WhatsApp</span>
+            <span class="btn__sweep" aria-hidden="true"></span>
+          </button>
+          <button class="btn btn--ghost btn--wide" id="sendMail" type="button">
+            <span>Dërgo me email</span>
+            <span class="btn__sweep" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <p class="form__note" id="formNote">
+          Kërkesa hapet e gatshme në WhatsApp ose në programin tuaj të emailit —
+          ju vetëm e dërgoni. Asgjë nuk ruhet në këtë faqe.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__inner reveal">
+      <div class="footer__brand">
+        <span class="wordmark wordmark--small">
+          <span class="wordmark__mark" aria-hidden="true"></span>
+          <span class="wordmark__text">ZONE<span class="wordmark__thin">FACILITY MANAGEMENT</span></span>
+        </span>
+        <p class="footer__note">
+          Mirëmbajtje teknike, pastrim profesional, servisim dhe menaxhim i objekteve.
+          Pjesë e Zone Group.
+        </p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Lidhje në fund të faqes">
+        <a href="#sherbimet">Shërbimet</a>
+        <a href="#preventive">Mirëmbajtje preventive</a>
+        <a href="#sistemet">Sistemet</a>
+        <a href="#objektet">Objektet</a>
+        <a href="#procesi">Si funksionon</a>
+        <a href="#oferta">Kërko ofertë</a>
+      </nav>
+
+      <div class="footer__contact">
+        <a class="footer__phone" href="tel:CALL_PHONE_DIGITS" id="footerPhone">—</a>
+        <a class="footer__mail" href="mailto:" id="footerMail">—</a>
+      </div>
+    </div>
+
+    <p class="footer__legal">
+      <span id="footerYear">2026</span> Zone Group Facility Management · <span id="footerCity">—</span>
+    </p>
+  </div>
+</footer>
+
+<!-- Paneli i detajeve për çdo shërbim -->
+<div class="detail" id="detail" hidden>
+  <div class="detail__backdrop" data-close></div>
+  <div class="detail__panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button class="detail__close" type="button" data-close aria-label="Mbyll">&times;</button>
+    <div class="detail__scroll" id="detailBody"></div>
+  </div>
+</div>
+
+<script src="services.js"></script>
+<script src="script.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>
