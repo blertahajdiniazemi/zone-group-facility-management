@@ -10,6 +10,9 @@
    ===================================================================== */
 (function () {
   "use strict";
+  /* ZONE GROUP i18n: Albanian text -> visitor's language (zg/zg-i18n.js) */
+  var zgT = (window.ZGI18N && window.ZGI18N.t) || function (s) { return s; };
+
 
   var CFG = window.ZONE_FM || {};
   var T = CFG.TEXT || {};
@@ -444,8 +447,8 @@
       select.appendChild(option);
     });
     var other = document.createElement("option");
-    other.value = "Tjetër";
-    other.textContent = "Tjetër";
+    other.value = zgT("Tjetër");
+    other.textContent = zgT("Tjetër");
     select.appendChild(other);
   }
 
@@ -506,25 +509,25 @@
 
   function compose() {
     var lines = [];
-    lines.push("KËRKESË PËR OFERTË — Zone Facility Management");
+    lines.push(zgT("KËRKESË PËR OFERTË — Zone Facility Management"));
     lines.push("");
-    lines.push("Shërbimet: " + chosenServices().join(", "));
-    lines.push("Emri: " + el("fName").value.trim());
-    lines.push("Telefoni: " + el("fPhone").value.trim());
+    lines.push(zgT("Shërbimet: ") + chosenServices().join(", "));
+    lines.push(zgT("Emri: ") + el("fName").value.trim());
+    lines.push(zgT("Telefoni: ") + el("fPhone").value.trim());
 
     var type = el("fType").value;
-    if (type) lines.push("Lloji i objektit: " + type);
+    if (type) lines.push(zgT("Lloji i objektit: ") + type);
 
     var city = el("fCity").value.trim();
-    if (city) lines.push("Qyteti: " + city);
+    if (city) lines.push(zgT("Qyteti: ") + city);
 
     var size = el("fSize").value.trim();
-    if (size) lines.push("Sipërfaqja / njësitë: " + size);
+    if (size) lines.push(zgT("Sipërfaqja / njësitë: ") + size);
 
     var note = el("fNote").value.trim();
     if (note) {
       lines.push("");
-      lines.push("Shënim: " + note);
+      lines.push(zgT("Shënim: ") + note);
     }
 
     return lines.join("\n");
@@ -548,18 +551,18 @@
       var url = "https://wa.me/" + (CFG.WHATSAPP || "") +
         "?text=" + encodeURIComponent(compose());
       window.open(url, "_blank", "noopener");
-      confirmSent("Kërkesa u hap në WhatsApp. Shtypni dërgo atje dhe ne kthehemi me përgjigje.");
+      confirmSent(zgT("Kërkesa u hap në WhatsApp. Shtypni dërgo atje dhe ne kthehemi me përgjigje."));
     });
 
     var mailBtn = el("sendMail");
     if (mailBtn) {
       mailBtn.addEventListener("click", function () {
         if (!validate()) return;
-        var subject = "Kërkesë për ofertë — " + (el("fName").value.trim() || "Objekt");
+        var subject = zgT("Kërkesë për ofertë — ") + (el("fName").value.trim() || zgT("Objekt"));
         window.location.href = "mailto:" + (CFG.EMAIL || "") +
           "?subject=" + encodeURIComponent(subject) +
           "&body=" + encodeURIComponent(compose());
-        confirmSent("Kërkesa u hap në programin tuaj të emailit. Shtypni dërgo atje.");
+        confirmSent(zgT("Kërkesa u hap në programin tuaj të emailit. Shtypni dërgo atje."));
       });
     }
 
