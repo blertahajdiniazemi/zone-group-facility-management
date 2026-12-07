@@ -112,10 +112,8 @@ window.ZGI18N && ZGI18N.add({
     "Çfarë ju nevojitet?": "What do you need?",
     "Zgjidhni së paku një shërbim.": "Select at least one service.",
     "Emri dhe mbiemri": "Full name",
-    "p.sh. EMRI MBIEMRI": "e.g. FULL NAME",
     "Shkruani emrin tuaj.": "Enter your name.",
     "Numri i telefonit": "Phone number",
-    "p.sh. 049 000 000": "e.g. 049 000 000",
     "Shkruani një numër telefoni ku mund t'ju gjejmë.": "Enter a phone number where we can reach you.",
     "Lloji i objektit": "Building type",
     "Zgjidhni llojin": "Select the type",
@@ -321,5 +319,13 @@ window.ZGI18N && ZGI18N.add({
     "Objekt": "Building",
     "Kërkesa u hap në programin tuaj të emailit. Shtypni dërgo atje.": "The request opened in your email program. Press send there.",
     "Mbyll menunë": "Close menu"
+  },
+  /* Form hints. A hint can share its label's Albanian words yet need
+     other English (label "Full name", hint "First and last name"),
+     so the hints are listed here for the placeholder only. */
+  attributes: {
+    placeholder: {
+      "Emri dhe mbiemri": "First and last name"
+    }
   }
 });

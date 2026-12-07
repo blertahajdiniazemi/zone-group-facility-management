@@ -1983,7 +1983,9 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-.field__input::placeholder { color: var(--text-faint); }
+/* Form hints: muted but readable (5:1 on the field), same treatment
+   on every Zone Group form. */
+.field__input::placeholder { color: #82867F; opacity: 1; }
 
 .field__input:focus {
   outline: none;
